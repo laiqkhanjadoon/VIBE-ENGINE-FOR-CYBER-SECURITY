@@ -1,0 +1,11 @@
+[
+ {"id":"CVE-2014-0160","name":"OpenSSL Heartbleed","product":"openssl","ranges":[["1.0.1","1.0.1f"]],"severity":7.5,"tactic":"Credential Access","fix":"Upgrade OpenSSL to 1.0.1g or later, then reissue certificates and keys."},
+ {"id":"CVE-2021-44228","name":"Log4Shell","product":"log4j","ranges":[["2.0","2.14.1"]],"severity":10.0,"tactic":"Execution","fix":"Upgrade Log4j to 2.17.1 or later."},
+ {"id":"CVE-2021-41773","name":"Apache httpd path traversal","product":"apache httpd","ranges":[["2.4.49","2.4.49"]],"severity":7.5,"tactic":"Initial Access","fix":"Upgrade Apache httpd to 2.4.51 or later."},
+ {"id":"CVE-2024-6387","name":"OpenSSH regreSSHion","product":"openssh","ranges":[["8.5","9.7.9"]],"severity":8.1,"tactic":"Initial Access","fix":"Upgrade OpenSSH to 9.8p1 or later."},
+ {"id":"CVE-2011-2523","name":"vsftpd 2.3.4 backdoor","product":"vsftpd","ranges":[["2.3.4","2.3.4"]],"severity":9.8,"tactic":"Initial Access","fix":"Replace with a clean, current vsftpd build from a trusted source."},
+ {"id":"CVE-2017-0144","name":"SMBv1 EternalBlue","product":"smbv1","ranges":[],"severity":8.1,"tactic":"Lateral Movement","fix":"Disable SMBv1 and install the MS17-010 patch."},
+ {"id":"CVE-2017-5638","name":"Apache Struts RCE","product":"struts","ranges":[["2.3.5","2.3.31"],["2.5.0","2.5.10"]],"severity":10.0,"tactic":"Execution","fix":"Upgrade Struts to 2.3.32 or 2.5.10.1 or later."},
+ {"id":"CVE-2017-7494","name":"Samba SambaCry","product":"samba","ranges":[["3.5.0","4.6.3"]],"severity":9.8,"tactic":"Execution","fix":"Upgrade Samba to 4.6.4 or later."},
+ {"id":"CVE-2020-1938","name":"Tomcat Ghostcat (AJP)","product":"tomcat","ranges":[["7.0.0","7.0.99"],["8.5.0","8.5.50"],["9.0.0","9.0.30"]],"severity":9.8,"tactic":"Initial Access","fix":"Upgrade Tomcat to 9.0.31, 8.5.51 or 7.0.100 or later, and disable AJP if unused."}
+]

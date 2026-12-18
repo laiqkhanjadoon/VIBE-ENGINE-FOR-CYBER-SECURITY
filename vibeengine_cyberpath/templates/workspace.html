@@ -1,0 +1,36 @@
+<!doctype html><html lang="en" data-theme="noir"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Workspace | VibeEngine CyberPath Arena</title><link rel="icon" href="data:,"><link rel="stylesheet" href="/static/style.css">
+<script>document.documentElement.dataset.theme=localStorage.getItem('ve-theme')||'noir'</script></head>
+<body><header class="bar"><a class="bar" style="padding:0;border:0" href="/"><b>VIBEENGINE</b></a>
+<nav class="tabs"><button data-t="attack" class="on">Attack</button><button data-t="arena">Arena</button><button data-t="rvb">Red vs Blue</button><button data-t="build">Builder</button><button data-t="report">Report</button></nav>
+<select id="theme" aria-label="Theme"></select></header>
+<div class="shell"><aside class="side">
+<label>Network<select id="preset"></select></label>
+<div class="row"><label>From<select id="start"></select></label><label>To<select id="goal"></select></label></div>
+<label>Scenario<select id="scn"></select></label>
+<section data-p="attack" class="side" style="padding:0;border:0">
+<label>Algorithm<select id="alg"><option value="astar">A star</option><option value="bfs">BFS</option><option value="dfs">DFS</option><option value="dls">Depth limited</option><option value="bidirectional">Bidirectional</option></select></label>
+<div class="row"><label>A star weight<select id="w"><option value="1">w = 1 (optimal)</option><option value="10">w = 10 (greedy)</option></select></label><label>Depth limit<input id="dl" type="number" min="1" max="30" value="4"></label></div>
+<button class="go" id="run">Run search</button><button id="story">Replay the attack story</button></section>
+<section data-p="arena" class="side" hidden style="padding:0;border:0"><p class="mute">Runs all five algorithms on the same network. Click a row to replay it in 3D.</p><button class="go" id="race">Start the race</button></section>
+<section data-p="rvb" class="side" hidden style="padding:0;border:0"><p class="mute">You defend. Click machines in the 3D view to shield them, then see if the attacker still gets through.</p>
+<label>Shield budget<input id="bud" type="number" min="1" max="8" value="3"></label><button class="go" id="rvb">Test my defence</button><button id="ai" disabled>Show the AI defence</button></section>
+<section data-p="build" class="side" hidden style="padding:0;border:0">
+<h3>Add a machine</h3><label>Name<input id="nl" maxlength="40" placeholder="Print Server"></label>
+<div class="row"><label>Type<select id="nt"><option>server</option><option>database</option><option>workstation</option><option>router</option><option>switch</option><option>firewall</option><option>iot</option></select></label>
+<label>Zone<select id="nz"><option>dmz</option><option selected>internal</option><option>secure</option></select></label></div>
+<div class="row"><label>Value 1 to 10<input id="nv" type="number" min="1" max="10" value="5"></label><label>Days since patch<input id="np" type="number" min="0" value="0"></label></div>
+<label>Services, one per line: port name product version<textarea id="ns" rows="3" placeholder="22 ssh OpenSSH 8.9p1"></textarea></label>
+<label class="row" style="align-items:center"><input id="nc" type="checkbox" style="flex:none">Default password in use</label><button class="go" id="addn">Add machine</button>
+<h3>Add a link</h3><div class="row"><select id="la" aria-label="First machine"></select><select id="lb" aria-label="Second machine"></select></div>
+<label>Extra cost for the attacker (for example a firewall rule)<input id="lx" type="number" min="0" max="50" value="0"></label><button id="addl">Connect them</button>
+<h3>Remove a machine</h3><div class="row"><select id="del" aria-label="Machine to remove"></select><button id="rm">Remove</button></div>
+<h3>Import and save</h3><label>Nmap scan (XML file)<input id="nm" type="file" accept=".xml"></label>
+<label>Zone for scanned machines<select id="nmz"><option>dmz</option><option selected>internal</option><option>secure</option></select></label>
+<div class="row"><button id="ex">Save network</button><button id="im">Load network</button></div><input id="imf" type="file" accept=".json" hidden>
+<p class="mute">Only scan systems you own or have written permission to test.</p></section>
+<section data-p="report" class="side" hidden style="padding:0;border:0"><p class="mute">All flaws found on the current network, worst first.</p>
+<button class="go" id="rep">Build the report</button><div class="row"><button id="csv">Download CSV</button><button id="js">Download JSON</button></div></section>
+</aside><main id="stage"><div id="view"></div><span class="hint">Drag to rotate, scroll to zoom, click a machine to inspect it. Green means low risk, red means high.</span></main>
+<aside class="side r"><div id="out"><p class="mute">Pick a network, then run a search.</p></div><div id="insp"></div></aside></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script><script src="/static/app.js"></script></body></html>
