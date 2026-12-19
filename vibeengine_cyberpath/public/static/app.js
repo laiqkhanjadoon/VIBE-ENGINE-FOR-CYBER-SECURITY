@@ -8,8 +8,9 @@ const pct=x=>(x*100).toFixed(1)+'%';
 let SC=null;
 
 // ---- themes (remembered in localStorage) ----
-const TH=['fused','violet','taupe','zeus','noir','matrix'];
+const TH=['fused','zeus','sage','sand','blush','taupe','mocha','violet','cobalt','slate','noir','matrix'];
 function setTheme(t){document.documentElement.dataset.theme=t;localStorage.setItem('ve-theme',t);SC&&SC.recolor()}
+if(!TH.includes(document.documentElement.dataset.theme))setTheme('fused'); // old saved themes fall back to the default
 const ts=$('#theme');
 if(ts){TH.forEach(t=>ts.add(new Option(t[0].toUpperCase()+t.slice(1),t)));ts.value=document.documentElement.dataset.theme;ts.onchange=()=>setTheme(ts.value)}
 
@@ -87,27 +88,11 @@ class Scene{
 function makeScene(el,o){try{return new Scene(el,o)}catch(e){el.innerHTML='<p class="mute" style="padding:20px;position:relative">3D view unavailable: WebGL is turned off in this browser. Everything else still works.</p>';return new Proxy({},{get:()=>()=>{}})}}
 
 // ---- front page ----
-// chrome blob inside an orbit ring of network nodes, drawn over the giant title and following the mouse
-function env(){const f=[];for(let i=0;i<6;i++){const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d'),g=x.createLinearGradient(0,0,0,128);
- g.addColorStop(0,'#ffffff');g.addColorStop(.45,'#9aa3ad');g.addColorStop(.5,'#1b1b1f');g.addColorStop(1,'#d7d7dc');x.fillStyle=g;x.fillRect(0,0,128,128);x.fillStyle='rgba(255,255,255,.95)';x.fillRect(18+i*12,0,16,128);f.push(c)}
- const t=new THREE.CubeTexture(f);t.needsUpdate=true;return t}
-function hero(el){const r=new THREE.WebGLRenderer({antialias:true,alpha:true});r.setPixelRatio(Math.min(devicePixelRatio,2));el.appendChild(r.domElement);
- const s=new THREE.Scene(),c=new THREE.PerspectiveCamera(40,1,.1,100);s.add(new THREE.AmbientLight(0xffffff,.5));const L=new THREE.DirectionalLight(0xffffff,1);L.position.set(4,6,8);s.add(L);
- const geo=new THREE.IcosahedronGeometry(1.7,5),p=geo.attributes.position,v=new THREE.Vector3();
- for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i);v.multiplyScalar(1+.16*Math.sin(v.x*2.1+1)*Math.cos(v.y*1.7)+.1*Math.sin(v.z*2.7+v.x));p.setXYZ(i,v.x,v.y,v.z)}geo.computeVertexNormals();
- const blob=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color:0xffffff,metalness:1,roughness:.06,envMap:env()}));
- const ring=new THREE.Group();ring.add(new THREE.Mesh(new THREE.TorusGeometry(3.1,.03,12,120),new THREE.MeshBasicMaterial()));
- for(let i=0;i<14;i++){const a=i/14*Math.PI*2,d=new THREE.Mesh(new THREE.SphereGeometry(.09+(i%3)*.04,12,12),new THREE.MeshBasicMaterial());d.position.set(Math.cos(a)*3.1,Math.sin(a)*3.1,0);ring.add(d)}
- ring.rotation.set(1.1,0,.4);const world=new THREE.Group();world.add(blob,ring);world.position.y=.35;s.add(world);
- const recolor=()=>ring.children.forEach((m,k)=>m.material.color.set(k===0||(k-1)%4?css('--accent'):css('--ink')));recolor();
- let tx=0,ty=0;addEventListener('pointermove',e=>{tx=e.clientX/innerWidth-.5;ty=e.clientY/innerHeight-.5});
- const size=()=>{const w=el.clientWidth||300,h=el.clientHeight||300;r.setSize(w,h);c.aspect=w/h;c.position.z=Math.max(14,15/Math.min(1,c.aspect*1.1));c.updateProjectionMatrix()};
- new ResizeObserver(size).observe(el);size();
- (function loop(){requestAnimationFrame(loop);if(!matchMedia('(prefers-reduced-motion:reduce)').matches){blob.rotation.y+=.004;ring.rotation.z+=.003}
-  world.rotation.y+=(tx*.7-world.rotation.y)*.05;world.rotation.x+=(ty*.5-world.rotation.x)*.05;r.render(s,c)})();
- return{recolor}}
-function makeHero(el){try{return hero(el)}catch(e){return{recolor(){}}}}
-if($('#hero'))SC=makeHero($('#hero'));
+// front page: a light follows the mouse over the giant title and reveals orange letters underneath
+const fx=$('.fx');
+if(fx){let moved=false;const aim=(x,y)=>{const b=fx.getBoundingClientRect();fx.style.setProperty('--mx',(x-b.left)+'px');fx.style.setProperty('--my',(y-b.top)+'px')};
+ addEventListener('pointermove',e=>{moved=true;aim(e.clientX,e.clientY)});
+ const idle=t=>{if(!moved&&!matchMedia('(prefers-reduced-motion:reduce)').matches){const b=fx.getBoundingClientRect();aim(b.left+b.width*(.5+.42*Math.sin(t/1700)),b.top+b.height*.5)}requestAnimationFrame(idle)};requestAnimationFrame(idle)}
 
 // ---- workspace ----
 if($('#view')){
